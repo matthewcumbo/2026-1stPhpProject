@@ -1,5 +1,13 @@
 <?php include 'templates/header.php'; ?>
 
+<!-- 
+    The way to submit data from a form is through the action attribute. 
+    This action will be the path to another PHP file, where we will have code to be executed upon form submission.
+    If we want to include JavaScript validation, we can. That will be executed before the action is triggered. 
+    You can see last year's (IDM5.1) example for that implementation. 
+
+    However, keep in mind that JS can be turned off on a user's device, so it cannot be the only security we implement.
+-->
 <form id="registrationForm" action="includes/users/register.php" method="POST">
     <div class="container border rounded-5 mt-8 px-8 main">
         <div class="row my-5">

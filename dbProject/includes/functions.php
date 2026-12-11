@@ -2,6 +2,12 @@
 // SQL related functions
 
 function loadUsers($conn){
+    /*
+        This function sets up an SQL statment, and tests if it will work (based on its structure).
+        If there's a problem with SQL statement, it will return back to the originating page.
+        Otherwise, the SQL statement is executed, and the result is returned to wherever the function was called from.
+        IMPORTANT: the database connection must always be closed!
+     */
     $sql = "SELECT * FROM user;";
     $stmt = mysqli_stmt_init($conn);
 
