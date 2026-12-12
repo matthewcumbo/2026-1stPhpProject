@@ -85,9 +85,51 @@
             </div>
         </div>
 
-        <!-- To add an error div here --> 
-        <?php //print_r($_GET); ?>
+        
     </div>
 </form>
+
+<!-- To add an error div here --> 
+        <?php 
+            // print_r($_GET); 
+            if(isset($_GET['success']) && $_GET['success'] == "true") {
+                ?>
+                    <div class="container ">
+                        <div class="row">
+                            <div class="col-6 mx-auto border border-success rounded-5 mt-8 px-8 pt-5 fg-success bg-subtle-success">
+                                <h5>Success</h5>
+                                <p>Your account has been created!</p>
+                            </div>
+                        </div>
+                    </div>
+                <?php
+            }
+
+            if(isset($_GET['success']) && $_GET['success'] == "false"){
+                ?>
+                    <div class="container ">
+                        <div class="row">
+                            <div class="col-6 mx-auto border border-danger rounded-5 mt-8 px-8 pt-5 fg-danger bg-subtle-danger">
+                                <h5>Errors:</h5>
+                                <ul>
+                                    <?php if(isset($_GET['emptyinput'])){ ?>
+                                        <li>Please fill in all fields</li>
+                                    <?php } ?>
+                                    <?php if(isset($_GET['passwordsdonotmatch'])){ ?>
+                                        <li>Passwords must match</li>
+                                    <?php } ?>
+                                    <?php if(isset($_GET['invalidusername'])){ ?>
+                                        <li>Username must not contain symbols</li>
+                                    <?php } ?>
+                                    <?php if(isset($_GET['invalidemail'])){ ?>
+                                        <li>Email not in correct format</li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                <?php
+            }
+        ?>
 
 <?php include 'templates/footer.php'; ?>
