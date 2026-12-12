@@ -34,7 +34,7 @@
             $error = $error."passwordsdonotmatch=true&";
         }
         if(invalidUsername($username)){
-            $errvor = $error."invalidusername=true&";
+            $error = $error."invalidusername=true&";
         }
         if(invalidEmail($email)){
             $error = $error."invalidemail=true&";
