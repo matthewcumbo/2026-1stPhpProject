@@ -18,7 +18,7 @@
         
         <div class="row my-3">
             <div class="col-3 d-flex justify-content-end">
-                <label for="username">Username:</label>
+                <label for="username" class="mt-auto mb-auto">Username:</label>
             </div>
             <div class="col-9 form-field">
                 <input type="text" id="username" name="username" placeholder="joeborg" class="form-control rounded-3">
@@ -27,7 +27,7 @@
 
         <div class="row my-3">
             <div class="col-3 d-flex justify-content-end">
-                <label for="firstName">Name:</label>
+                <label for="firstName" class="mt-auto mb-auto">Name:</label>
             </div>
             <div class="col-9 form-field">
                 <input type="text" id="firstName" name="firstName" placeholder="Joe" class="form-control rounded-3">
@@ -36,7 +36,7 @@
 
         <div class="row my-3">
             <div class="col-3 d-flex justify-content-end">
-                <label for="lastName">Surname:</label>
+                <label for="lastName" class="mt-auto mb-auto">Surname:</label>
             </div>
             <div class="col-9 form-field">
                 <input type="text" id="lastName" name="lastName" placeholder="Borg" class="form-control rounded-3">
@@ -45,7 +45,7 @@
 
         <div class="row my-3">
             <div class="col-3 d-flex justify-content-end">
-                <label for="dob">Date of Birth:</label>
+                <label for="dob" class="mt-auto mb-auto">Date of Birth:</label>
             </div>
             <div class="col-9 form-field">
                 <input type="date" id="dob" name="dob" placeholder="Borg" class="form-control rounded-3">
@@ -54,7 +54,7 @@
 
         <div class="row my-3">
             <div class="col-3 d-flex justify-content-end">
-                <label for="email">Email:</label>
+                <label for="email" class="mt-auto mb-auto">Email:</label>
             </div>
             <div class="col-9 form-field">
                 <input type="email" id="email" name="email" placeholder="joeborg@gmail.com" class="form-control rounded-3">
@@ -63,7 +63,7 @@
 
         <div class="row my-3">
             <div class="col-3 d-flex justify-content-end">
-                <label for="password">Password:</label>
+                <label for="password" class="mt-auto mb-auto">Password:</label>
             </div>
             <div class="col-9 form-field">
                 <input type="password" id="password" name="password" class="form-control rounded-3">
@@ -72,7 +72,7 @@
 
         <div class="row my-3">
             <div class="col-3 d-flex justify-content-end">
-                <label for="confirmPassword">Confirm Password:</label>
+                <label for="confirmPassword" class="mt-auto mb-auto">Confirm Password:</label>
             </div>
             <div class="col-9 form-field">
                 <input type="password" id="confirmPassword" name="confirmPassword" class="form-control rounded-3">
