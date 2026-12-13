@@ -9,11 +9,15 @@
                 if(isset($_GET['id'])){
                     $userId = $_GET['id'];
                 }
+                else{
+                    header("location: users.php");
+                    exit();
+                }
 
                 include 'includes/users/user.php';
              ?>
 
-            <form id="userForm" action="" method="">
+            <form id="userForm" action="includes/users/editUser.php" method="POST">
                 <div class="container border rounded-5 mt-8 px-8 main">
                     <div class="row my-5">
                         <div class="col d-flex justify-content-center">
@@ -21,9 +25,11 @@
                         </div>
                     </div>
                     
+                    <input type="hidden" id="userId" name="userId" value="<?php echo $_GET['id'];?>">
+
                     <div class="row my-3">
                         <div class="col-3 d-flex justify-content-end">
-                            <label for="username">Username:</label>
+                            <label for="username" class="mt-auto mb-auto">Username:</label>
                         </div>
                         <div class="col-9 form-field">
                             <input type="text" id="username" name="username" placeholder="joeborg" class="form-control rounded-3" disabled value="<?php echo $user['username'];?>" >
@@ -32,7 +38,7 @@
 
                     <div class="row my-3">
                         <div class="col-3 d-flex justify-content-end">
-                            <label for="firstName">Name:</label>
+                            <label for="firstName" class="mt-auto mb-auto">Name:</label>
                         </div>
                         <div class="col-9 form-field">
                             <input type="text" id="firstName" name="firstName" placeholder="Joe" class="form-control rounded-3" value="<?php echo $user['firstName'];?>">
@@ -41,7 +47,7 @@
 
                     <div class="row my-3">
                         <div class="col-3 d-flex justify-content-end">
-                            <label for="lastName">Surname:</label>
+                            <label for="lastName" class="mt-auto mb-auto">Surname:</label>
                         </div>
                         <div class="col-9 form-field">
                             <input type="text" id="lastName" name="lastName" placeholder="Borg" class="form-control rounded-3" value="<?php echo $user['lastName'];?>">
@@ -50,7 +56,7 @@
 
                     <div class="row my-3">
                         <div class="col-3 d-flex justify-content-end">
-                            <label for="dob">Date of Birth:</label>
+                            <label for="dob" class="mt-auto mb-auto">Date of Birth:</label>
                         </div>
                         <div class="col-9 form-field">
                             <input type="date" id="dob" name="dob" placeholder="Borg" class="form-control rounded-3" value="<?php echo $user['dob'];?>">
@@ -59,7 +65,7 @@
 
                     <div class="row my-3">
                         <div class="col-3 d-flex justify-content-end">
-                            <label for="email">Email:</label>
+                            <label for="email" class="mt-auto mb-auto">Email:</label>
                         </div>
                         <div class="col-9 form-field">
                             <input type="email" id="email" name="email" placeholder="joeborg@gmail.com" class="form-control rounded-3" disabled value="<?php echo $user['email'];?>">
@@ -68,7 +74,7 @@
 
                     <div class="row my-3">
                         <div class="col-3 d-flex justify-content-end">
-                            <label for="password">Password:</label>
+                            <label for="password" class="mt-auto mb-auto">Password:</label>
                         </div>
                         <div class="col-9 form-field">
                             <input type="password" id="password" name="password" class="form-control rounded-3">
@@ -77,7 +83,7 @@
 
                     <div class="row my-3">
                         <div class="col-3 d-flex justify-content-end">
-                            <label for="confirmPassword">Confirm Password:</label>
+                            <label for="confirmPassword" class="mt-auto mb-auto">Confirm Password:</label>
                         </div>
                         <div class="col-9 form-field">
                             <input type="password" id="confirmPassword" name="confirmPassword" class="form-control rounded-3">
@@ -86,7 +92,7 @@
 
                     <div class="row my-5">
                         <div class="col d-flex justify-content-center">
-                            <button type="submit" class="btn-solid theme-danger">Submit</button>
+                            <button type="submit" class="btn-solid theme-danger" name="submit" id="submit">Submit</button>
                         </div>
                     </div>
 

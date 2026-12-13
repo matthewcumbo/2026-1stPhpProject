@@ -66,6 +66,23 @@ function register($conn,$username,$firstName,$lastName,$dob,$email,$password){
     mysqli_stmt_close($stmt);
 }
 
+function editUser($conn,$userId,$firstName,$lastName,$dob,$password){
+
+    $sql = "UPDATE user SET firstName = ?, lastName = ?, dob = ?, password = ? WHERE id = ?;";
+
+    $stmt = mysqli_stmt_init($conn);
+
+    if(!mysqli_stmt_prepare($stmt,$sql)){
+        header("location: ../user.php?id={$userId}");
+        exit();
+    }
+
+    mysqli_stmt_bind_param($stmt,"ssssi",$firstName,$lastName,$dob,$email,$userId);
+
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+}
+
 
 
 
@@ -73,7 +90,7 @@ function register($conn,$username,$firstName,$lastName,$dob,$email,$password){
 
 // Validation functions
 function emptyRegistrationInput($username,$firstName,$lastName,$dob,$email,$password,$confirmPassword){
-    if(empty($username) || empty($firstName) ||empty($lastName) ||empty($dob) ||empty($email) ||empty($password) ||empty($confirmPassword)){
+    if(empty($username) || empty($firstName) || empty($lastName) || empty($dob) || empty($email) || empty($password) || empty($confirmPassword)){
         return true;
     }
 }
@@ -93,6 +110,12 @@ function invalidUsername($username){
 
 function invalidEmail($email){
     if(!filter_var($email,FILTER_VALIDATE_EMAIL)){
+        return true;
+    }
+}
+
+function emptyEditUserInput($firstName,$lastName,$dob,$password,$confirmPassword){
+    if(empty($firstName) || empty($lastName) || empty($dob) || empty($password) || empty($confirmPassword)){
         return true;
     }
 }
