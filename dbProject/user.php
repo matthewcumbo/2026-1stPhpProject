@@ -101,6 +101,23 @@
                 </div>
             </form>
         
+
+            <form action="includes/users/deleteUser.php" method="POST">
+                <h4>Delete Account</h4>
+                <input type="hidden" id="userId" name="userId" value="<?php echo $user['id'];?>">
+                <button type="submit" name="submit" id="submit">Delete</button>
+            </form>
+
+            <br/>
+
+            <form 
+                enctype="multipart/form-data"
+                action="includes/users/imageUpload.php" 
+                method="POST">
+                Profile Picture: <input type="file" id="userFile" name="userFile">
+                <input type="hidden" id="userId" name="userId" value="<?php echo $user['id'];?>">
+                <button type="submit" name="submit" id="submit">Upload</button>
+            </form>
     </div>
 </div>
 

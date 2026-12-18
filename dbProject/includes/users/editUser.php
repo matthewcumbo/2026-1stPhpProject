@@ -31,7 +31,7 @@
 
         editUser($conn,$userId,$firstName,$lastName,$dob,$password);
 
-        // Once done, we riderict back to the Register page, with a querstring so we can show a success message in our UI.
+        // Once done, we redirect back to the Register page, with a querstring so we can show a success message in our UI.
         header("location: ../../user.php?id={$userId}&success=true");
         exit();
     }

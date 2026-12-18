@@ -83,6 +83,35 @@ function editUser($conn,$userId,$firstName,$lastName,$dob,$password){
     mysqli_stmt_close($stmt);
 }
 
+function deleteUser($conn, $userId){
+    $sql = "DELETE FROM user WHERE id = ?;";
+
+    $stmt = mysqli_stmt_init($conn);
+
+    if(!mysqli_stmt_prepare($stmt,$sql)){
+        header("location: ../user.php?id={$userId}");
+        exit();
+    }
+
+    mysqli_stmt_bind_param($stmt,"i",$userId);
+
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+}
+
+function login($conn, $username, $password){
+    // Form validation:
+    // User exists?
+    // Password correct?
+
+    // If validation has passed:
+    
+    session_start();
+    $_SESSION["username"] = $username;
+
+    header("location: ../index.php");
+    exit();
+}
 
 
 
