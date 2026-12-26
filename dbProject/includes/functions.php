@@ -106,7 +106,10 @@ function login($conn, $username, $password){
 
     // If validation has passed:
     
+    // We use the session_start function here as we do not have access to sessions yet, including the header, which provides sessionsd to pages.
     session_start();
+
+    // The $_SESSION superglobal variable is used to store temporary data about the current login session
     $_SESSION["username"] = $username;
 
     header("location: ../index.php");

@@ -1,4 +1,8 @@
-<?php session_start(); ?>
+<?php 
+    // In order to use Sessions, we need to enable them using this command.
+    // It is added in the header so that sessiopns are available in asll pages.
+  session_start(); 
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
